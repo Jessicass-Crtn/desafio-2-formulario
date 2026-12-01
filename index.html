@@ -60,15 +60,36 @@
           <!-- O Bloco 2 vai entrar bem aqui abaixo! -->
            <!-- Campo 4: Sexo (não validaremos aqui)-->
 
-           <div class="campo">
-               <label for="sexo">Sexo</label>
-                <select id="sexo">Sexo</select>
-                  <option value="feminino">Feminino</option>
-                  <option value="masculino">Masculino</option>
-                  <option value="outros">Outros</option>
-                  <option value="nao-informar">Prefiro não informar</option>
-                </select>
-             </div>
+               <div class="campo">
+                  <label for="btn-sexo">Sexo</label>
+                 <div class="seletor-sexo">
+                    <button type="button" id="btn-sexo" class="btn-seletor">
+                       Selecione uma opção ▾
+                    </button>
+
+                   <div class="opcoes-sexo" id="opcoes-sexo" hidden>
+                      <label class="opcao-radio">
+                         <input type="radio" name="sexo" value="Feminino" />
+                         <span>Feminino</span>
+                      </label>
+
+                      <label class="opcao-radio">
+                         <input type="radio" name="sexo" value="Masculino" />
+                         <span>Masculino</span>
+                      </label>
+
+                      <label class="opcao-radio">
+                         <input type="radio" name="sexo" value="Outros" />
+                         <span>Outros</span>
+                      </label>
+
+                      <label class="opcao-radio">
+                         <input type="radio" name="sexo" value="Prefiro não informar" />
+                         <span>Prefiro não informar</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
 
           <!-- Campo 5: E-mail (terceira Validação ) -->
 
