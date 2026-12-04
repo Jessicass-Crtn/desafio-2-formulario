@@ -1,134 +1,542 @@
+
+/* =========================================
+   1. RESET E CONFIGURAÇÕES GERAIS
+========================================= */
+
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --brand-primary: #F67841;
+  --brand-secondary: #F3541C;
+  --brand-highlight: #E43A12;
+  --brand-blue: #2135A6;
+
+  --text-primary: #292524;
+  --text-secondary: #57534E;
+  --text-tertiary: #8F8881;
+
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #FFE7D6;
+  --surface-disabled: #E7E5E4;
+
+  --stroke-default: #D6D3D1;
+  --stroke-highlight: #F3541C;
+
+  --semantic-error: #DC2626;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Poppins", sans-serif;
-  color: #2b2b2b;
-  background: #fff;
-  padding: 32px 16px;
+  min-height: 100vh;
+  padding: 32px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
 }
 
-.container {
-  max-width: 440px;
-  margin: 0 auto;
+/* =========================================
+   2. CARTÃO PRINCIPAL
+========================================= */
+
+.cartao-retro {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 650px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+
+  overflow: hidden;
+
+  background-color: var(--surface-primary);
+  border: 1px solid var(--stroke-default);
+  border-radius: 12px;
 }
 
-h1 {
-  font-size: 24px;
-  font-weight: 500;
+/* =========================================
+   3. COLUNA DO FORMULÁRIO
+========================================= */
+
+.coluna-formulario {
+  min-width: 0;
+  padding: 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cabecalho-form {
+  margin-bottom: 28px;
+}
+
+.cabecalho-form h1 {
   margin-bottom: 8px;
+
+  color: var(--text-primary);
+
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.subtitulo {
-  font-size: 16px;
-  color: #666;
-  line-height: 1.5;
-  margin-bottom: 32px;
+.cabecalho-form p {
+  max-width: 420px;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
-h2 {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 24px;
+/* =========================================
+   4. FORMULÁRIO E CAMPOS
+========================================= */
+
+#form-inscricao {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .campo {
+  width: 100%;
+
   display: flex;
   flex-direction: column;
-  margin-bottom: 24px;
+  gap: 6px;
 }
 
-label {
+.campo label {
+  color: var(--text-primary);
+
   font-size: 14px;
-  color: #666;
-  margin-bottom: 8px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-input,
-select {
+.campo input:not([type="radio"]):not([type="checkbox"]),
+.campo select {
   width: 100%;
-  height: 44px;
-  padding: 0 16px;
-  font-family: inherit;
-  font-size: 16px;
-  color: #2b2b2b;
-  background: #fff;
-  border: 1px solid #ddd;
+  min-height: 48px;
+  padding: 12px 14px;
+
+  border: 1px solid var(--stroke-default);
   border-radius: 8px;
+
   outline: none;
-}
 
-input::placeholder {
-  color: #aaa;
-}
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
 
-input:focus,
-select:focus {
-  border-color: #888;
-}
-
-select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 0l7 8 7-8z' fill='%238a7f78'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-}
-
-/* estado de erro */
-input.invalido {
-  border: 2px solid #e00000;
-  padding: 0 15px;
-}
-
-.erro {
+  font-family: 'Poppins', sans-serif;
   font-size: 14px;
-  color: #e00000;
-  margin-top: 8px;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.erro:empty {
-  display: none;
+.campo input::placeholder {
+  color: var(--text-tertiary);
 }
 
-/* botões */
-.botoes {
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--stroke-highlight);
+  box-shadow: 0 0 0 3px rgba(243, 84, 28, 0.12);
+}
+
+/* =========================================
+   5. SELETOR DE SEXO
+========================================= */
+
+.seletor-sexo {
+  position: relative;
+  width: 100%;
+}
+
+#btn-sexo {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+
   display: flex;
-  justify-content: flex-end;
-  gap: 16px;
-  margin-top: 32px;
-}
+  align-items: center;
+  justify-content: space-between;
 
-.btn {
-  height: 44px;
-  padding: 0 24px;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 500;
+  border: 1px solid var(--stroke-default);
   border-radius: 8px;
+
+  background-color: var(--surface-primary);
+  color: var(--text-secondary);
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  text-align: left;
+
   cursor: pointer;
 }
 
-.btn-cancelar {
-  background: #fff;
-  color: #2b2b2b;
-  border: 1px solid #ccc;
+#btn-sexo::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+
+  border-right: 2px solid var(--text-secondary);
+  border-bottom: 2px solid var(--text-secondary);
+
+  transform: rotate(45deg);
+  margin: -5px 3px 0 10px;
 }
 
-.btn-enviar {
-  background: #3a3a3a;
-  color: #fff;
-  border: 1px solid #3a3a3a;
+#btn-sexo:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
 }
 
-@media (max-width: 480px) {
-  .botoes {
-    flex-direction: column-reverse;
+.opcoes-sexo:not([hidden]) {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 10;
+
+  width: 100%;
+  padding: 8px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  border: 1px solid var(--stroke-default);
+  border-radius: 8px;
+
+  background-color: var(--surface-primary);
+  box-shadow: 0 5px 15px rgba(41, 37, 36, 0.12);
+}
+
+.opcoes-sexo label {
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border-radius: 6px;
+
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.opcoes-sexo label:hover {
+  background-color: var(--surface-secondary);
+}
+
+.opcoes-sexo input[type="radio"] {
+  accent-color: var(--brand-secondary);
+}
+
+/* =========================================
+   6. MENSAGENS DE ERRO
+========================================= */
+
+#erro-data,
+#erro-cpf,
+#erro-email,
+#erro-telefone {
+  color: var(--semantic-error);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   7. TERMOS E CONDIÇÕES
+========================================= */
+
+.campo-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.campo-checkbox input {
+  flex-shrink: 0;
+  margin-top: 4px;
+
+  accent-color: var(--brand-secondary);
+}
+
+.campo-checkbox label {
+  cursor: pointer;
+}
+
+.campo-checkbox a {
+  color: var(--brand-secondary);
+  text-decoration: underline;
+}
+
+/* =========================================
+   8. MENSAGEM DE SUCESSO
+========================================= */
+
+.carimbo-sucesso {
+  padding: 14px;
+
+  border: 1px solid #4B8D65;
+  border-radius: 8px;
+
+  background-color: #EDF8EF;
+  color: #326C47;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================
+   9. BOTÕES
+========================================= */
+
+.acoes-form {
+  margin-top: 5px;
+
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 12px 20px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+}
+
+.btn.secundario {
+  border-color: var(--stroke-default);
+
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+}
+
+.btn.secundario:hover {
+  background-color: var(--surface-secondary);
+}
+
+.btn.primario {
+  flex: 1;
+
+  background-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+
+.btn.primario:hover {
+  background-color: var(--brand-secondary);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   10. PAINEL DA IMAGEM
+========================================= */
+
+.coluna-arte {
+  min-width: 0;
+  min-height: 100%;
+
+  padding: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--brand-blue);
+}
+
+.imagem-projeto {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  max-height: 580px;
+
+  object-fit: contain;
+}
+
+/* =========================================
+   11. TABLETS
+========================================= */
+
+@media screen and (max-width: 800px) {
+  body {
+    padding: 20px 12px;
+    align-items: flex-start;
   }
+
+  .cartao-retro {
+    max-width: 600px;
+    min-height: auto;
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coluna-formulario {
+    padding: 35px;
+  }
+
+  .coluna-arte {
+    min-height: 350px;
+    padding: 30px 25px;
+  }
+
+  .imagem-projeto {
+    max-height: 400px;
+  }
+}
+
+/* =========================================
+   12. CELULARES
+========================================= */
+
+@media screen and (max-width: 480px) {
+  body {
+    padding: 12px 10px;
+  }
+
+  .cartao-retro {
+    border-radius: 10px;
+  }
+
+  .coluna-formulario {
+    padding: 25px 18px;
+  }
+
+  .cabecalho-form {
+    margin-bottom: 22px;
+  }
+
+  .cabecalho-form h1 {
+    font-size: 24px;
+  }
+
+  .cabecalho-form p {
+    font-size: 13px;
+  }
+
+  #form-inscricao {
+    gap: 15px;
+  }
+
+  .campo label {
+    font-size: 13px;
+  }
+
+  .campo input:not([type="radio"]):not([type="checkbox"]),
+  .campo select,
+  #btn-sexo {
+    min-height: 46px;
+    font-size: 13px;
+  }
+
+  .acoes-form {
+    flex-direction: column;
+  }
+
   .btn {
     width: 100%;
+    min-height: 46px;
+  }
+
+  .coluna-arte {
+    min-height: 280px;
+    padding: 22px 16px;
+  }
+
+  .imagem-projeto {
+    max-height: 300px;
+  }
+}
+
+/* =========================================
+   13. CELULARES PEQUENOS
+========================================= */
+
+@media screen and (max-width: 360px) {
+  .coluna-formulario {
+    padding: 20px 14px;
+  }
+
+  .cabecalho-form h1 {
+    font-size: 22px;
+  }
+
+  .cabecalho-form p {
+    font-size: 12px;
+  }
+
+  .campo label {
+    font-size: 12px;
+  }
+
+  .campo input:not([type="radio"]):not([type="checkbox"]),
+  .campo select,
+  #btn-sexo {
+    font-size: 12px;
+  }
+
+  .coluna-arte {
+    min-height: 240px;
+    padding: 18px 12px;
+  }
+}
+
+/* =========================================
+   14. ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
