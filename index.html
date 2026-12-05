@@ -51,12 +51,20 @@
         <div class="campo">
           <label for="data-nascimento">Data de nascimento</label>
           <input
+<<<<<<< HEAD
              type="text"
              id="data-nascimento"
               name="data-nascimento"
               placeholder="DD/MM/AAAA"
               maxlength="10"
               required>
+=======
+            type="date"
+            id="data-nascimento"
+            name="data-nascimento"
+            required
+          >
+>>>>>>> 2a6f0551969fdcb6b35d51b7a263fc7b16985464
           <small id="erro-data" class="mensagem-erro"></small>
         </div>
 
@@ -110,6 +118,7 @@
                 Prefiro não informar
               </label>
             </div>
+<<<<<<< HEAD
           </div>
         </div>
 
@@ -173,10 +182,90 @@
 
   </main>
 
+=======
+          </div>
+        </div>
+
+        <!-- E-mail -->
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="exemplo@email.com"
+            autocomplete="email"
+            required
+          >
+          <small id="erro-email" class="mensagem-erro"></small>
+        </div>
+
+        <!-- Telefone -->
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            placeholder="(00) 00000-0000"
+            autocomplete="tel"
+            inputmode="tel"
+            required
+          >
+          <small id="erro-telefone" class="mensagem-erro"></small>
+        </div>
+
+        <!-- Termos -->
+        <div class="campo-checkbox">
+          <label for="termos">
+            <input
+              type="checkbox"
+              id="termos"
+              name="termos"
+              required
+            >
+            Li e concordo com os termos de inscrição.
+          </label>
+        </div>
+
+        <!-- Mensagem de sucesso -->
+        <div
+          id="mensagem-sucesso"
+          class="carimbo-sucesso"
+          role="status"
+          hidden
+        >
+          Inscrição enviada com sucesso!
+        </div>
+
+        <!-- Botões -->
+        <div class="acoes-form">
+          <button type="reset" id="btn-cancelar" class="btn secundario">
+            Cancelar
+          </button>
+
+          <button type="submit" id="btn-enviar" class="btn primario">
+            Enviar inscrição
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Coluna da imagem -->
+    <aside class="coluna-arte">
+      <img
+        src="assets/Title Page.png"
+        alt="Ilustração do Programa Trilhas e do INOVA Maranhão"
+        class="imagem-projeto"
+      >
+    </aside>
+
+  </main>
+
+>>>>>>> 2a6f0551969fdcb6b35d51b7a263fc7b16985464
   <!-- JavaScript -->
   <script src="script.js"></script>
 
 </body>
-
 </html>
-
