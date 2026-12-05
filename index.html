@@ -1,128 +1,158 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
- 
-  <meta charset=" UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title> Ficha de Inscrição — Programa Trilhas</title>
-  
- <!-- Para Amanda: Aqui vai a fonte retrô das letras -->
+  <title>Ficha de Inscrição — Programa Trilhas</title>
 
- <link rel="preconnect" href="https://fonts.googleapis.com" /> 
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
- <link 
- href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap"
- rel="stylesheet" />
+  <!-- Fonte Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 
-<!-- Aqui vai os arquivo de estilo que você escolheu -->
-
- <link rel= "stylesheet" href="style.css" />
-
+  <!-- Folha de estilos -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
- <main class="cartao-retro">
-   <section class="coluna-formulario">
-     <header class="cabecalho-form">
-       <span class="etiqueta-retro">PROGRAMA TRILHAS • TURMA 2026</span>
-       <h1>Formulário de inscrição</h1>
-       <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
-     </header>
 
-     <form id="form-inscricao" novalidate>
-         <h2>Informações do participante</h2>
+  <main class="cartao-retro">
 
-         <!-- aqui vai o campo 1: Nome completo -->
+    <!-- Coluna do formulário -->
+    <section class="coluna-formulario">
 
-          <div class="campo">
-             <label for="nome"> NOME COMPLETO</label>
-             <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva"/>
-         </div>
+      <header class="cabecalho-form">
+        <h1>Ficha de inscrição</h1>
+        <p>Preencha seus dados para participar do Programa Trilhas.</p>
+      </header>
 
-         <!-- Campo 2: Data de nascimento ( primeira Validação) -->
+      <form id="form-inscricao" novalidate>
 
-         <div class="campo"> 
-             <label for="data-nascimento"> DATA DE NASCIMENTO</label>
-             <input type="text" id="data-nascimento" name="data-nascimento" placeholder="DD/MM/AAAA" maxlength="10"/>
-             <span class="Erro" id="erro-data"></span>
-         </div>
+        <!-- Nome completo -->
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Digite seu nome completo"
+            autocomplete="name"
+            required
+          >
+        </div>
 
-         <!-- Campo 3: CPF (Segunda Validação ) -->
+        <!-- Data de nascimento -->
+        <div class="campo">
+          <label for="data-nascimento">Data de nascimento</label>
+          <input
+             type="text"
+             id="data-nascimento"
+              name="data-nascimento"
+              placeholder="DD/MM/AAAA"
+              maxlength="10"
+              required>
+          <small id="erro-data" class="mensagem-erro"></small>
+        </div>
 
-         <div class="campo">
-             <label for="cpf">CPF</label>
-             <input type="text" id="cpf" name="CPF" placeholder="000.000.000-00" maxlength="14"/>
-             <span class="erro" id="erro-cpf"></span>
-         </div>
+        <!-- CPF -->
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input
+            type="text"
+            id="cpf"
+            name="cpf"
+            placeholder="000.000.000-00"
+            inputmode="numeric"
+            maxlength="14"
+            required
+          >
+          <small id="erro-cpf" class="mensagem-erro"></small>
+        </div>
 
-          <!-- O Bloco 2 vai entrar bem aqui abaixo! -->
-           <!-- Campo 4: Sexo (não validaremos aqui)-->
+        <!-- Sexo -->
+        <div class="campo">
+          <label>Sexo</label>
 
-               <div class="campo">
-                  <label for="btn-sexo">Sexo</label>
-                 <div class="seletor-sexo">
-                    <button type="button" id="btn-sexo" class="btn-seletor">
-                       Selecione uma opção ▾
-                    </button>
+          <div class="seletor-sexo">
+            <button
+              type="button"
+              id="btn-sexo"
+              aria-expanded="false"
+              aria-controls="opcoes-sexo"
+            >
+              Selecione uma opção
+            </button>
 
-                   <div class="opcoes-sexo" id="opcoes-sexo" hidden>
-                      <label class="opcao-radio">
-                         <input type="radio" name="sexo" value="Feminino" />
-                         <span>Feminino</span>
-                      </label>
+            <div id="opcoes-sexo" class="opcoes-sexo" hidden>
+              <label>
+                <input type="radio" name="sexo" value="Feminino">
+                Feminino
+              </label>
 
-                      <label class="opcao-radio">
-                         <input type="radio" name="sexo" value="Masculino" />
-                         <span>Masculino</span>
-                      </label>
+              <label>
+                <input type="radio" name="sexo" value="Masculino">
+                Masculino
+              </label>
 
-                      <label class="opcao-radio">
-                         <input type="radio" name="sexo" value="Outros" />
-                         <span>Outros</span>
-                      </label>
+              <label>
+                <input type="radio" name="sexo" value="Outros">
+                Outros
+              </label>
 
-                      <label class="opcao-radio">
-                         <input type="radio" name="sexo" value="Prefiro não informar" />
-                         <span>Prefiro não informar</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
+              <label>
+                <input type="radio" name="sexo" value="Prefiro não informar">
+                Prefiro não informar
+              </label>
+            </div>
+          </div>
+        </div>
 
-          <!-- Campo 5: E-mail (terceira Validação ) -->
+<!-- campo email -->
+       <div class="campo">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="exemplo@email.com"
+            autocomplete="email"
+            required>
+          <small id="erro-email" class="mensagem-erro"></small>
+        </div>
 
-           <div class="campo">
-              <label for="email">E-mail</label>
-              <input type="email" id="email" name="email" placeholder="nome@email.com" />
-              <span class="erro" id="erro-email"></span>
-             </div>
+        <!-- Telefone -->
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            placeholder="(00) 00000-0000"
+            autocomplete="tel"
+            inputmode="tel"
+            required
+          >
+          <small id="erro-telefone" class="mensagem-erro"></small>
+        </div>
 
-         <!-- Campo 6: Telefone (Quarta Validação) -->
-
-         <div class="campo">
-             <label for="telefone">Telefone</label>
-             <input type="text" id="telefone" name="telefone" placeholder="(98) 98888-8888" maxlength="15"/>
-             <span class="erro" id="erro-telefone"></span>
-         </div>
-
-         <!-- Caixinha de concordância com os Termos -->
-
-         <div class="campo-checkbox">
-              <input type="checkbox" id="termos" name="termos" />
-               <label for="termos">
-                Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a
-                <a href="#">Política de Privacidade</a>.
-               </label>
-             </div>
-
-         <!-- Mensagem de sucesso que vai aparecer como um carimbo retrô  -->
-
-         <div class="carimbo-sucesso" id="mensagem-sucesso" hidden>
-               INSCRIÇÃO APROVADA! Seus dados foram validados com sucesso.
-       
-         </div>
+        <!-- Termos -->
+        <div class="campo-checkbox">
+          <label for="termos">
+            <input
+              type="checkbox"
+              id="termos"
+              name="termos"
+              required
+            >
+           Declaro que li e concordo com os Termos e Condições e com a Política de Privacidade.
+          </label>
+        </div>
 
          <!-- Os dois botões finais da ficha -->
 
@@ -130,35 +160,21 @@
               <button type="button" class="btn secundario" id="btn-cancelar">Cancelar</button>
               <button type="submit" class="btn primario" id="btn-enviar">Fazer inscrição</button>
           </div>
+      </form>
+    </section>
 
-     </form>
-   </section>
+    <!-- Coluna da imagem -->
+    <aside class="coluna-arte">
+      <img
+        src="imagens/img1.png"
+        alt="Ilustração do painel de inscrição"
+        class="imagem-projeto">
+    </aside>
 
-        <!-- LADO DIREITO: aqui vai ficar Painel de arte retrô + logos do programa trilhas-->
-    
-        <aside class="coluna-arte">
-           <div class="selo-retro">PROGRAMA TRILHAS • TURMA 2026</div>
-           <figure class="moldura-ilustração">
-             <img
-              src="assets/ilustracao.png"
-              alt="ilustração decorativa do formulário"
-              class="ilustracao"
-             />
-           </figure>
+  </main>
 
-          <div class="rodape">
-             <img
-              src="assets/logo-trilhas.png"
-              alt="Logo Programa Trilhas e Inova Maranhão"
-              class="logo-trilhas"
-              />
-          </div>
-
-        </aside>
-
- </main>
-
- <script src="script.js"></script>
+  <!-- JavaScript -->
+  <script src="script.js"></script>
 
 </body>
 

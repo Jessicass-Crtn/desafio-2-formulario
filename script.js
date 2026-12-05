@@ -1,12 +1,12 @@
 
 // (aqui vão os campos do 1 ao 6 (formulario)) //
 
-const formulario = document.getElementById ("form-inscricao");
-const campoData = document.getElementById ("data-nascimento");
-const campoCpf = document.getElementById ("cpf");
-const campoEmail = document.getElementById ("email");
-const campoTelefone = document.getElementById ("telefone");
-const mensagemSucesso = document.getElementById ("mensagem-sucesso");
+const formulario = document.getElementById("form-inscricao");
+const campoData = document.getElementById("data-nascimento");
+const campoCpf = document.getElementById("cpf");
+const campoEmail = document.getElementById("email");
+const campoTelefone = document.getElementById("telefone");
+const campoTermos = document.getElementById("termos");
 
 // (avisos de erro)//
 
@@ -130,26 +130,30 @@ function validarCPF(valor) {
   return true;
 }
 //(botão para selecionar sexo)//
-  const botaoSexo = document.getElementById("btn-sexo");
-  const caixaOpcaoSexo = document.getElementById("opcoes-sexo");
-  const radiosSexo = document.querySelectorAll("input[name='sexo']");
-  if (botaoSexo && caixaOpcaoSexo) {
-    botaoSexo.addEventListener("click", function () {
+const botaoSexo = document.getElementById("btn-sexo");
+const caixaOpcaoSexo = document.getElementById("opcoes-sexo");
+const radiosSexo = document.querySelectorAll("input[name='sexo']");
+
+if (botaoSexo && caixaOpcaoSexo) {
+  botaoSexo.addEventListener("click", function () {
     caixaOpcaoSexo.hidden = !caixaOpcaoSexo.hidden;
   });
 
-  radiosSexo.forEach(function(radios){
-   radios.addEventListener("change", function () {
-   botaoSexo.textContent = radios.value + " ▾";
-   caixaOpcaoSexo.hidden = true
-   });
+  radiosSexo.forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      botaoSexo.textContent = radio.value;
+      caixaOpcaoSexo.hidden = true;
+    });
   });
 
   document.addEventListener("click", function (evento) {
-     if (!botaoSexo.contains(evento.target) && !caixaOpcaoSexo.contains(evento.target)) {
-     caixaOpcaoSexo.hidden = true
-   }
-  })
+    if (
+      !botaoSexo.contains(evento.target) &&
+      !caixaOpcaoSexo.contains(evento.target)
+    ) {
+      caixaOpcaoSexo.hidden = true;
+    }
+  });
 }
 
 // (campo DD/MM/AAAA data de nascimento)//
@@ -365,25 +369,23 @@ if (campoTelefone) {
 }
 
 //(botoes de cancelamento)//
-    const botaoCancelar = document.getElementById("btn-cancelar");
-    formulario.addEventListener("submit", function (evento) {
+const botaoCancelar = document.getElementById("btn-cancelar");
+
+if (formulario) {
+  formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
+    const dataOk = validarCampo("data");
+    const cpfOk = validarCampo("cpf");
+    const emailOk = validarCampo("email");
+    const telefoneOk = validarCampo("telefone");
 
-    if (mensagemSucesso) {
-    mensagemSucesso.hidden = true;
-  }
+    const formularioValido = dataOk && cpfOk && emailOk && telefoneOk;
 
-   const dataOk = validarCampo("data");
-   const cpfOk = validarCampo("cpf");
-   const emailOk = validarCampo("email");
-   const telefoneOk = validarCampo("telefone");
-
-   const formularioValido = dataOk && cpfOk && emailOk && telefoneOk;
-
-   if (formularioValido && mensagemSucesso) {
-    mensagemSucesso.hidden = false;
-  }
-});
+    if (formularioValido) {
+      window.location.href = "sucesso.html";
+    }
+  });
+}
 
 if (botaoCancelar) {
   botaoCancelar.addEventListener("click", function () {
@@ -392,13 +394,7 @@ if (botaoCancelar) {
     limparErro(campoCpf, erroCpf);
     limparErro(campoEmail, erroEmail);
     limparErro(campoTelefone, erroTelefone);
-    if (mensagemSucesso) {
-      mensagemSucesso.hidden = true;
-    }
-    if (botaoSexo) botaoSexo.textContent = "Selecione uma opção ▾";
+    if (botaoSexo) botaoSexo.textContent = "Selecione uma opção";
     if (caixaOpcaoSexo) caixaOpcaoSexo.hidden = true;
   });
 }
-
-
-
