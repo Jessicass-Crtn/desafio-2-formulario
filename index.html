@@ -22,19 +22,17 @@
 
 <body>
 
-  <main class="cartao-retro">
-
-    <!-- Coluna do formulário -->
-    <section class="coluna-formulario">
-
-      <header class="cabecalho-form">
+ <main class="cartao-retro">
+       <!--formulario-->
+     <section class="coluna-formulario">
+       <header class="cabecalho-form">
         <h1>Ficha de inscrição</h1>
         <p>Preencha seus dados para participar do Programa Trilhas.</p>
       </header>
-
       <form id="form-inscricao" novalidate>
 
-        <!-- Nome completo -->
+             <!-- Nome completo -->
+
         <div class="campo">
           <label for="nome">Nome completo</label>
           <input
@@ -43,32 +41,12 @@
             name="nome"
             placeholder="Digite seu nome completo"
             autocomplete="name"
-            required
-          >
+            required>
+          <small id="erro-nome" class="mensagem-erro"></small>
         </div>
 
-        <!-- Data de nascimento -->
-        <div class="campo">
-          <label for="data-nascimento">Data de nascimento</label>
-          <input
-<<<<<<< HEAD
-             type="text"
-             id="data-nascimento"
-              name="data-nascimento"
-              placeholder="DD/MM/AAAA"
-              maxlength="10"
-              required>
-=======
-            type="date"
-            id="data-nascimento"
-            name="data-nascimento"
-            required
-          >
->>>>>>> 2a6f0551969fdcb6b35d51b7a263fc7b16985464
-          <small id="erro-data" class="mensagem-erro"></small>
-        </div>
+            <!-- CPF -->
 
-        <!-- CPF -->
         <div class="campo">
           <label for="cpf">CPF</label>
           <input
@@ -78,26 +56,40 @@
             placeholder="000.000.000-00"
             inputmode="numeric"
             maxlength="14"
-            required
-          >
+            required>
           <small id="erro-cpf" class="mensagem-erro"></small>
         </div>
 
+        <!-- Data de nascimento -->
+
+        <div class="campo">
+          <label for="data-nascimento">Data de nascimento</label>
+          <input
+            type="text"
+            id="data-nascimento"
+            name="data-nascimento"
+            placeholder="DD/MM/AAAA"
+            maxlength="10"
+            required>
+          <small id="erro-data" class="mensagem-erro"></small>
+        </div>
+
         <!-- Sexo -->
+
         <div class="campo">
           <label>Sexo</label>
-
           <div class="seletor-sexo">
             <button
               type="button"
               id="btn-sexo"
               aria-expanded="false"
-              aria-controls="opcoes-sexo"
-            >
+              aria-controls="opcoes-sexo">
+
               Selecione uma opção
+
             </button>
 
-            <div id="opcoes-sexo" class="opcoes-sexo" hidden>
+          <div id="opcoes-sexo" class="opcoes-sexo" hidden>
               <label>
                 <input type="radio" name="sexo" value="Feminino">
                 Feminino
@@ -118,11 +110,11 @@
                 Prefiro não informar
               </label>
             </div>
-<<<<<<< HEAD
           </div>
         </div>
 
-<!-- campo email -->
+        <!-- E-mail -->
+
        <div class="campo">
           <label for="email">E-mail</label>
           <input
@@ -136,7 +128,8 @@
         </div>
 
         <!-- Telefone -->
-        <div class="campo">
+
+       <div class="campo">
           <label for="telefone">Telefone</label>
           <input
             type="tel"
@@ -145,127 +138,51 @@
             placeholder="(00) 00000-0000"
             autocomplete="tel"
             inputmode="tel"
-            required
-          >
+            required>
           <small id="erro-telefone" class="mensagem-erro"></small>
         </div>
 
         <!-- Termos -->
+
         <div class="campo-checkbox">
-          <label for="termos">
-            <input
-              type="checkbox"
-              id="termos"
-              name="termos"
-              required
-            >
-           Declaro que li e concordo com os Termos e Condições e com a Política de Privacidade.
-          </label>
-        </div>
-
-         <!-- Os dois botões finais da ficha -->
-
-          <div class="acoes-form">
-              <button type="button" class="btn secundario" id="btn-cancelar">Cancelar</button>
-              <button type="submit" class="btn primario" id="btn-enviar">Fazer inscrição</button>
-          </div>
-      </form>
-    </section>
-
-    <!-- Coluna da imagem -->
-    <aside class="coluna-arte">
-      <img
-        src="imagens/img1.png"
-        alt="Ilustração do painel de inscrição"
-        class="imagem-projeto">
-    </aside>
-
-  </main>
-
-=======
-          </div>
-        </div>
-
-        <!-- E-mail -->
-        <div class="campo">
-          <label for="email">E-mail</label>
           <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="exemplo@email.com"
-            autocomplete="email"
-            required
-          >
-          <small id="erro-email" class="mensagem-erro"></small>
-        </div>
-
-        <!-- Telefone -->
-        <div class="campo">
-          <label for="telefone">Telefone</label>
-          <input
-            type="tel"
-            id="telefone"
-            name="telefone"
-            placeholder="(00) 00000-0000"
-            autocomplete="tel"
-            inputmode="tel"
-            required
-          >
-          <small id="erro-telefone" class="mensagem-erro"></small>
-        </div>
-
-        <!-- Termos -->
-        <div class="campo-checkbox">
+            type="checkbox"
+            id="termos"
+            name="termos"
+            required>
           <label for="termos">
-            <input
-              type="checkbox"
-              id="termos"
-              name="termos"
-              required
-            >
-            Li e concordo com os termos de inscrição.
-          </label>
-        </div>
-
-        <!-- Mensagem de sucesso -->
-        <div
-          id="mensagem-sucesso"
-          class="carimbo-sucesso"
-          role="status"
-          hidden
-        >
-          Inscrição enviada com sucesso!
-        </div>
+             Declaro que li e concordo com os <strong>Termos e Condições</strong> e com a <strong>Política de Privacidade</strong>.
+       </label>
+   </div>
 
         <!-- Botões -->
-        <div class="acoes-form">
-          <button type="reset" id="btn-cancelar" class="btn secundario">
+
+       <div class="acoes-form">
+          <button type="button" id="btn-cancelar" class="btn secundario">
             Cancelar
           </button>
 
           <button type="submit" id="btn-enviar" class="btn primario">
-            Enviar inscrição
+            Fazer inscrição
           </button>
         </div>
-
       </form>
     </section>
 
     <!-- Coluna da imagem -->
+
     <aside class="coluna-arte">
       <img
-        src="assets/Title Page.png"
-        alt="Ilustração do Programa Trilhas e do INOVA Maranhão"
-        class="imagem-projeto"
-      >
+        src="assets/img1.png"
+        alt="Ilustração do painel de inscrição"
+        class="imagem-projeto"> 
     </aside>
-
   </main>
 
->>>>>>> 2a6f0551969fdcb6b35d51b7a263fc7b16985464
-  <!-- JavaScript -->
-  <script src="script.js"></script>
+   <!-- JavaScript -->
 
-</body>
+   <script src="script.js"></script>
+
+ </body>
+
 </html>

@@ -130,6 +130,7 @@ function validarCPF(valor) {
   return true;
 }
 //(botão para selecionar sexo)//
+
 const botaoSexo = document.getElementById("btn-sexo");
 const caixaOpcaoSexo = document.getElementById("opcoes-sexo");
 const radiosSexo = document.querySelectorAll("input[name='sexo']");
@@ -157,6 +158,7 @@ if (botaoSexo && caixaOpcaoSexo) {
 }
 
 // (campo DD/MM/AAAA data de nascimento)//
+
 function formatarDataNascimento(valor) {
   const apenasNumeros = valor.replace(/\D/g, "").slice(0, 8);
      if (apenasNumeros.length <= 2) {
@@ -175,6 +177,7 @@ function formatarDataNascimento(valor) {
 }
 
 // (campo para DD do contato)//
+
 function formatarTelefone(valor) {
   const apenasNumeros = valor.replace(/\D/g, "").slice(0, 11);
     if (apenasNumeros.length === 0) {
@@ -208,6 +211,7 @@ function formatarTelefone(valor) {
 }
 
 // (campo para pontuações no cpf (.-/))//
+
 function formatarCPF(valor) {
   const apenasNumeros = valor.replace(/\D/g, "").slice(0, 11);
   if (apenasNumeros.length <= 3) {
@@ -238,6 +242,7 @@ function formatarCPF(valor) {
 }
 
 //(campo de validação de data,cpf, email, telefone)//
+
 function validarCampo(nomeCampo) {
     if (nomeCampo === "data") {
     if (!validarDataNascimento(campoData.value)) {
@@ -295,6 +300,7 @@ function validarCampo(nomeCampo) {
 }
 
 // (validação enquanto digita / ao sair de cada campo)//
+
 if (campoData) {
   campoData.addEventListener("input", function () {
     campoData.value = formatarDataNascimento(campoData.value);
@@ -369,6 +375,7 @@ if (campoTelefone) {
 }
 
 //(botoes de cancelamento)//
+
 const botaoCancelar = document.getElementById("btn-cancelar");
 
 if (formulario) {

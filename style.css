@@ -17,7 +17,7 @@
   --brand-primary: #F67841;
   --brand-secondary: #F3541C;
   --brand-highlight: #E43A12;
-  --brand-blue: #2135A6;
+  --brand-blue: #443876;
 
   --text-primary: #292524;
   --text-secondary: #57534E;
@@ -539,4 +539,80 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Tela inteira para a página sucesso.html */
+
+body.corpo-sucesso {
+  background-color: #F76E5C;
+  min-height: 100vh;
+}
+
+.tela-sucesso {
+  width: 100%;
+  max-width: 1040px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.tela-sucesso .conteudo-sucesso {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+
+.tela-sucesso .cabecalho-form h1 {
+  color: #3B3373;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tela-sucesso .acoes-form {
+  display: flex;
+  justify-content: center;
+  width: auto;
+}
+
+.tela-sucesso .btn-voltar {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #3B3373;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tela-sucesso .btn-voltar:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.tela-sucesso .arte-sucesso {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  justify-content: center;
+}
+
+.tela-sucesso .arte-sucesso .imagem-projeto {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
