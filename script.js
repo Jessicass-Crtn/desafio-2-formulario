@@ -249,7 +249,7 @@ function validarCampo(nomeCampo) {
         mostrarErro(
         campoData,
         erroData,
-        "Insira uma data de nascimento válida (DD/MM/AAAA) e que não seja no futuro."
+        "Insira uma data de nascimento válida."
       );
       return false;
     }
